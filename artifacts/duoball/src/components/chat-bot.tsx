@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Role = "user" | "assistant";
@@ -128,29 +128,12 @@ export function ChatBot() {
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         aria-label="Chat with Antonela AI"
-        className="fixed bottom-6 right-6 z-[60] w-16 h-16 rounded-full bg-primary text-primary-foreground shadow-[0_6px_0_0_#15803d] hover:shadow-[0_3px_0_0_#15803d] hover:translate-y-[3px] transition-all flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 pl-4 pr-5 h-16 rounded-full bg-primary text-primary-foreground shadow-[0_6px_0_0_#15803d] hover:shadow-[0_3px_0_0_#15803d] hover:translate-y-[3px] transition-all"
       >
-        <AnimatePresence mode="wait" initial={false}>
-          {open ? (
-            <motion.span
-              key="x"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-            >
-              <X className="w-7 h-7" />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="msg"
-              initial={{ rotate: 90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: -90, opacity: 0 }}
-            >
-              <MessageCircle className="w-7 h-7" />
-            </motion.span>
-          )}
-        </AnimatePresence>
+        <span className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center border-2 border-white/40">{open ? null : <MessageCircle className="w-6 h-6" />}</span>
+        <span className="font-display font-extrabold text-base leading-none tracking-tight">
+          {open ? "Close" : (<>Antonela <span className="bg-white text-primary px-1.5 py-0.5 rounded-md ml-0.5">AI</span></>)}
+        </span>
       </motion.button>
 
       <AnimatePresence>
@@ -165,14 +148,14 @@ export function ChatBot() {
           >
             {/* Header */}
             <div className="bg-primary text-primary-foreground px-5 py-4 flex items-center gap-3">
-              <div className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center text-lg font-display font-bold border-2 border-white/40">
+              <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-xl font-display font-extrabold border-2 border-white/40">
                 A
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-display font-bold text-lg leading-tight">
-                  Antonela AI
+                <p className="font-display font-extrabold text-2xl leading-tight tracking-tight">
+                  Antonela <span className="bg-white text-primary px-1.5 py-0.5 rounded-md ml-0.5">AI</span>
                 </p>
-                <p className="text-xs opacity-90 leading-tight">
+                <p className="text-xs opacity-90 leading-tight mt-0.5">
                   Your AI football tutor
                 </p>
               </div>
