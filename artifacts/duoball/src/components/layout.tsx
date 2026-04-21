@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { Flame, Star } from "lucide-react";
 import { useGameState } from "@/hooks/use-game-state";
+import { ChatBot } from "@/components/chat-bot";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { stats } = useGameState();
@@ -44,6 +45,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <footer className="py-8 text-center text-muted-foreground border-t border-border/40 mt-auto">
         <p className="font-display font-medium">DuoBall © 2026 — Created by Elson Gjergji</p>
       </footer>
+
+      <ChatBot />
     </div>
   );
 }

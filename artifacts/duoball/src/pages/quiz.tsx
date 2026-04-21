@@ -7,7 +7,7 @@ import { Progress } from "@/components/ui/progress";
 import { questions, Difficulty } from "@/data/questions";
 import { useGameState } from "@/hooks/use-game-state";
 
-const QUESTIONS_PER_ROUND = 10;
+const QUESTIONS_PER_ROUND = 20;
 const INITIAL_LIVES = 5;
 
 function shuffle<T>(array: T[]): T[] {
