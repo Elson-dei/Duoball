@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "hAHSzXwNABoJV-lmtKKeh"
+uri = "file://artifacts/duoball/src/assets/images/mascot.png"
+type = "image"
+title = "Cute soccer ball mascot"
+
+[[generated]]
+id = "27K5XMpkfTGoJagCfeSFE"
+uri = "file://artifacts/duoball/src/assets/images/stadium.png"
+type = "image"
+title = "Stadium at golden hour"
