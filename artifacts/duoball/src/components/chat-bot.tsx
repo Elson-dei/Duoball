@@ -14,7 +14,7 @@ const STORAGE_KEY = "duoball_chat_history_v1";
 const INITIAL_GREETING: ChatMessage = {
   role: "assistant",
   content:
-    "Hi! I'm Mësuese Antonela, your football tutor here at DuoBall. Ask me anything about football — players, clubs, World Cups, tactics, history. What's on your mind?",
+    "Hi! I'm Antonela AI, your football tutor here at DuoBall. Ask me anything about football — players, clubs, World Cups, tactics, history. What's on your mind?",
 };
 
 const API_BASE = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/api`;
@@ -127,7 +127,7 @@ export function ChatBot() {
         onClick={() => setOpen((v) => !v)}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
-        aria-label="Chat with Mësuese Antonela"
+        aria-label="Chat with Antonela AI"
         className="fixed bottom-6 right-6 z-[60] w-16 h-16 rounded-full bg-primary text-primary-foreground shadow-[0_6px_0_0_#15803d] hover:shadow-[0_3px_0_0_#15803d] hover:translate-y-[3px] transition-all flex items-center justify-center"
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -170,7 +170,7 @@ export function ChatBot() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-display font-bold text-lg leading-tight">
-                  Mësuese Antonela
+                  Antonela AI
                 </p>
                 <p className="text-xs opacity-90 leading-tight">
                   Your AI football tutor
@@ -196,7 +196,7 @@ export function ChatBot() {
               {sending && (
                 <div className="flex items-center gap-2 text-muted-foreground text-sm pl-2">
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Mësuese Antonela is thinking…</span>
+                  <span>Antonela AI is thinking…</span>
                 </div>
               )}
               {error && (
